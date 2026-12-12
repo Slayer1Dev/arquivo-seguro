@@ -1,0 +1,3 @@
+# Fins de linha LF em todo sistema: os messages.json gerados e o .zip saem iguais no Windows e no CI.
+* text=auto eol=lf
+*.png binary
