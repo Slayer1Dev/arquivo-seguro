@@ -4,6 +4,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
+import { fonteI18n, mensagensPt } from './apoio/idioma.mjs';
+
 const regras = readFileSync(new URL('../extensao/regras.js', import.meta.url), 'utf8');
 const fundo = readFileSync(new URL('../extensao/fundo.js', import.meta.url), 'utf8');
 const copiar = (valor) => valor === undefined ? undefined : structuredClone(valor);
@@ -142,12 +144,13 @@ function ambiente(config = {}) {
     for (const e of Object.values(eventos)) e.limpar();
     timers.clear(); // suspensão do worker remove timers em memória
     class DataDeTeste extends Date { static now() { return agora; } }
-    const contexto = { chrome, Date: DataDeTeste, console,
+    const contexto = { chrome, Date: DataDeTeste, console, URL,
       setTimeout(fn) { const id = proximoTimer++; timers.set(id, fn); return id; },
       clearTimeout(id) { timers.delete(id); },
-      importScripts() {} };
+      importScripts() {}, ArquivoSeguroMensagens: mensagensPt };
     contexto.self = contexto;
     vm.createContext(contexto);
+    vm.runInContext(fonteI18n, contexto, { filename: 'i18n.js' });
     vm.runInContext(regras, contexto, { filename: 'regras.js' });
     vm.runInContext(fundo, contexto, { filename: 'fundo.js' });
   }
@@ -461,6 +464,30 @@ async function testePausaFalhou() {
   assert.equal((await h.mensagem({ tipo: 'decidir-download', id: 13, acao: 'cancelar' })).ok, true);
 }
 
+async function testeScriptComumSoRegistra() {
+  const h = ambiente();
+  h.adicionar(30, 'jquery-3.7.1.min.js', { url: 'https://cdn.exemplo.test/jquery-3.7.1.min.js', referrer: 'https://exemplo.test/' });
+  h.eventos.created.emitir(copiar(h.downloads.get(30)));
+  await h.estabilizar();
+  h.eventos.determining.emitir(copiar(h.downloads.get(30)), () => {});
+  h.eventos.changed.emitir({ id: 30, state: { current: 'complete' } });
+  await h.estabilizar();
+  assert.equal(h.pendencia(30), undefined, 'script comum não cria decisão pendente');
+  assert.equal(h.downloads.get(30).paused, false, 'pausa preventiva foi desfeita');
+  assert.equal(h.chamadas.janelas.length, 0, 'nenhuma janela de decisão');
+  const registros = h.dados.historico.filter((x) => x.downloadId === 30);
+  assert.equal(registros.length, 1, 'um registro só, mesmo com vários eventos');
+  assert.equal(registros[0].semPausa, true);
+  assert.equal(registros[0].nivel, 'medio');
+  assert.deepEqual(h.chamadas.badge, ['1'], 'o selo avisa sem interromper');
+
+  h.adicionar(31, 'jquery-3.7.1.min.js', { url: 'https://mail-attachment.googleusercontent.com/x', referrer: 'https://mail.google.com/' });
+  h.eventos.created.emitir(copiar(h.downloads.get(31)));
+  await h.estabilizar();
+  assert.equal(h.downloads.get(31).paused, true, 'o mesmo script vindo do e-mail pausa');
+  assert.equal(h.chamadas.janelas.length, 1);
+}
+
 await testePausaEAvisoUnico();
 await testeCancelar();
 await testeDezSegundos();
@@ -478,4 +505,5 @@ await testeReinicioDuranteTriagemSemNome();
 await testeRetomadaAutomaticaFalhou();
 await testeProtecaoDesligadaNaoPrendeDownload();
 await testePausaFalhou();
+await testeScriptComumSoRegistra();
 console.log('fluxo: todos os testes passaram');

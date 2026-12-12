@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Arquivo Seguro</title>
+<title data-i18n="nomeCurto">Arquivo Seguro</title>
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; width: 340px; font: 14px/1.45 system-ui, "Segoe UI", Roboto, sans-serif; color: #1f1f1f; background: #fff; }
@@ -29,26 +29,27 @@
 </style>
 </head>
 <body>
-  <header><img src="icones/icone48.png" alt=""><h1>Arquivo Seguro</h1><span class="versao" id="versao"></span></header>
+  <header><img src="icones/icone48.png" alt=""><h1 data-i18n="nomeCurto">Arquivo Seguro</h1><span class="versao" id="versao"></span></header>
   <section>
     <label><input type="checkbox" id="ativo">
-      <span>Proteção ligada<small>Confere downloads e anexos de e-mail e WhatsApp Web.</small></span></label>
+      <span><span data-i18n="popupProtecao">Proteção ligada</span><small data-i18n="popupProtecaoDica">Confere downloads e anexos de e-mail e WhatsApp Web.</small></span></label>
     <label><input type="checkbox" id="todos">
-      <span>Verificar links de download em todos os sites<small>Opcional. O navegador vai pedir sua permissão.</small></span></label>
+      <span><span data-i18n="popupTodos">Verificar links de download em todos os sites</span><small data-i18n="popupTodosDica">Opcional. O navegador vai pedir sua permissão.</small></span></label>
     <label><input type="checkbox" id="confirmarTodos">
-      <span>Pedir confirmação em TODO download<small>Desligado por padrão. Ligado: tenta pausar todos para sua decisão.</small></span></label>
+      <span><span data-i18n="popupConfirmar">Pedir confirmação em TODO download</span><small data-i18n="popupConfirmarDica">Desligado por padrão. Ligado: tenta pausar todos para sua decisão.</small></span></label>
   </section>
   <section>
-    <h2>Downloads aguardando decisão</h2>
-    <p class="vazio" id="semPendencias">Nenhum download aguardando decisão.</p>
+    <h2 data-i18n="popupPendentesTitulo">Downloads aguardando decisão</h2>
+    <p class="vazio" id="semPendencias" data-i18n="popupSemPendentes">Nenhum download aguardando decisão.</p>
     <ol id="pendencias"></ol>
   </section>
   <section>
-    <h2><span>Alertas recentes</span><button id="limpar" type="button">Limpar</button></h2>
-    <p class="vazio" id="vazio">Nenhum arquivo suspeito até agora.</p>
+    <h2><span data-i18n="popupAlertasTitulo">Alertas recentes</span><button id="limpar" type="button" data-i18n="popupLimpar">Limpar</button></h2>
+    <p class="vazio" id="vazio" data-i18n="popupSemAlertas">Nenhum arquivo suspeito até agora.</p>
     <ol id="lista"></ol>
   </section>
-  <footer>Tudo roda no seu computador. Nenhum dado é enviado.</footer>
+  <footer data-i18n="popupRodape">Tudo roda no seu computador. Nenhum dado é enviado.</footer>
+  <script src="i18n.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

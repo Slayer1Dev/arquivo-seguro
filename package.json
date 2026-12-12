@@ -1,0 +1,21 @@
+{
+  "name": "arquivo-seguro",
+  "version": "1.2.0",
+  "private": true,
+  "description": "Extensão de navegador que alerta sobre anexos e downloads com extensão disfarçada (Boleto.pdf.js).",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "npm run test:unidade && npm run test:navegador",
+    "test:unidade": "node teste/regras.test.mjs && node teste/fluxo.test.mjs && node teste/conteudo.test.mjs && node teste/idiomas.test.mjs",
+    "test:navegador": "node teste/navegador.test.mjs",
+    "mensagens": "node ferramentas/mensagens.mjs",
+    "capturas": "node ferramentas/capturas.mjs",
+    "pacote": "node ferramentas/pacote.mjs",
+    "servidor": "node teste/servidor.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2"
+  }
+}

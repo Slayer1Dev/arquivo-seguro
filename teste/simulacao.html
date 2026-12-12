@@ -37,6 +37,16 @@
 <button id="chegar" type="button">Simular novo e-mail chegando</button>
 <div id="novos"></div>
 
+<script>
+  // Fora da extensão não há chrome.i18n: carrega os textos em português para a simulação.
+  (function () {
+    const pedido = new XMLHttpRequest();
+    pedido.open("GET", "../extensao/_locales/pt_BR/messages.json", false);
+    pedido.send();
+    self.ArquivoSeguroMensagens = JSON.parse(pedido.responseText);
+  })();
+</script>
+<script src="../extensao/i18n.js"></script>
 <script src="../extensao/regras.js"></script>
 <script src="../extensao/conteudo.js"></script>
 <script>

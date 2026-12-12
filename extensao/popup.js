@@ -1,5 +1,7 @@
 const TODOS_OS_SITES = { origins: ['*://*/*'] };
 const $ = (id) => document.getElementById(id);
+const { t, idioma, traduzirPagina } = self.ArquivoSeguroI18n;
+traduzirPagina(document);
 $('versao').textContent = 'v' + chrome.runtime.getManifest().version;
 
 function desenharHistorico(historico) {
@@ -14,8 +16,8 @@ function desenharHistorico(historico) {
     nome.textContent = h.nome;
     const meta = document.createElement('div');
     meta.className = 'meta';
-    const onde = h.origem === 'download' ? 'Download' : 'Visto na página';
-    meta.textContent = [onde, h.site, new Date(h.quando).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })]
+    const onde = h.origem !== 'download' ? t('popupOrigemPagina') : t(h.semPausa ? 'popupOrigemDownloadLeve' : 'popupOrigemDownload');
+    meta.textContent = [onde, h.site, new Date(h.quando).toLocaleString(idioma(), { dateStyle: 'short', timeStyle: 'short' })]
       .filter(Boolean).join(' · ');
     li.append(nome, meta);
     $('lista').appendChild(li);
@@ -33,24 +35,24 @@ function desenharPendencias(dados) {
     li.className = 'pendente' + (p.nivel === 'alto' ? ' alto' : '');
     const nome = document.createElement('div');
     nome.className = 'nome';
-    nome.textContent = p.nome || 'Nome ainda não disponível';
+    nome.textContent = p.nome || t('nomeIndisponivel');
     const meta = document.createElement('div');
     meta.className = 'meta';
-    meta.textContent = p.estado === 'complete' ? 'Já concluído: confira antes de abrir'
-      : p.estado === 'interrupted' ? 'Interrompido pelo navegador'
-        : p.pausado && !p.podeRetomar ? 'Pausado, mas não pode ser retomado agora'
-          : p.pausado ? 'Pausado: escolha o que fazer'
-          : p.estado === 'in_progress' ? 'Em andamento: pausa não confirmada'
-            : 'Verifique a situação do download';
+    meta.textContent = p.estado === 'complete' ? t('popupEstadoConcluido')
+      : p.estado === 'interrupted' ? t('popupEstadoInterrompido')
+        : p.pausado && !p.podeRetomar ? t('popupEstadoNaoRetoma')
+          : p.pausado ? t('popupEstadoPausado')
+          : p.estado === 'in_progress' ? t('popupEstadoAndamento')
+            : t('popupEstadoVerifique');
     const botao = document.createElement('button');
     botao.type = 'button';
-    botao.textContent = 'Abrir aviso';
+    botao.textContent = t('popupAbrirAviso');
     botao.addEventListener('click', async () => {
       botao.disabled = true;
       try {
         const resposta = await chrome.runtime.sendMessage({ tipo: 'abrir-aviso', id: p.id });
-        if (!resposta || !resposta.ok) botao.textContent = 'Não consegui abrir';
-      } catch (erro) { botao.textContent = 'Não consegui abrir'; }
+        if (!resposta || !resposta.ok) botao.textContent = t('popupNaoAbriu');
+      } catch (erro) { botao.textContent = t('popupNaoAbriu'); }
       finally { botao.disabled = false; }
     });
     li.append(nome, meta, botao);

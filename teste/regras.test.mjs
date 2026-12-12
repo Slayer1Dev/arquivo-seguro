@@ -1,5 +1,7 @@
 // Uso: node teste/regras.test.mjs
 import assert from 'node:assert/strict';
+import './apoio/idioma.mjs';
+import '../extensao/i18n.js';
 import '../extensao/regras.js';
 
 const R = globalThis.ArquivoSeguroRegras;
@@ -113,6 +115,23 @@ assert.equal(link('https://x.test/Nota%20Fiscal.pdf.js', 'Baixar anexo').nome, '
   'decodificar o último componente da URL');
 assert.equal(link('https://x.test/a/normal.txt', 'Baixar', 'Boleto%2Epdf%2Ejs'), null,
   'não decodificar porcentagem literal no atributo download');
+
+// Quando pausar: só disfarce, nível alto ou origem em mensagem (1.2.0).
+const pausa = (nome, ctx) => R.analisarNome(nome, ctx).pausar;
+assert.equal(pausa('jquery-3.7.1.min.js'), false, 'script comum de site só registra');
+assert.equal(pausa('pdf.worker.min.js'), false, 'biblioteca PDF.js não pausa');
+assert.equal(pausa('instalar.bat'), false);
+assert.equal(pausa('jquery-3.7.1.min.js', { deEmail: true }), true, 'script por e-mail pausa');
+assert.equal(pausa('Boleto_Outubro.pdf.js'), true);
+assert.equal(pausa('fotos.jpg.zip'), true, 'compactado disfarçado pausa mesmo em nível médio');
+assert.equal(pausa('planilha.xlsm', { deEmail: true }), true);
+assert.equal(pausa('NotaFiscal_PDF.js'), true);
+
+// Iscas em inglês.
+for (const nome of ['Payment_Advice.exe', 'Remittance.js', 'Statement_October.lnk']) {
+  assert.equal(nivel(nome), 'alto', nome);
+}
+assert.equal(nivel('PaymentGatewaySetup.exe'), null, 'palavra colada a outra não é isca');
 
 // Origem de e-mail.
 assert.equal(R.ehWebmailUrl('https://mail.google.com/mail/u/0/'), true);

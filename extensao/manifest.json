@@ -1,9 +1,10 @@
 {
   "manifest_version": 3,
-  "name": "Arquivo Seguro: alerta de anexo disfarçado",
-  "short_name": "Arquivo Seguro",
-  "version": "1.1.2",
-  "description": "Avisa quando um anexo ou download finge ser PDF, mas é um script ou programa. Roda no seu computador, sem enviar dados.",
+  "name": "__MSG_nomeExtensao__",
+  "short_name": "__MSG_nomeCurto__",
+  "version": "1.2.0",
+  "default_locale": "en",
+  "description": "__MSG_descricaoExtensao__",
   "minimum_chrome_version": "102",
   "icons": {
     "16": "icones/icone16.png",
@@ -32,7 +33,7 @@
         "https://mail.zoho.com/*",
         "https://web.whatsapp.com/*"
       ],
-      "js": ["regras.js", "conteudo.js"],
+      "js": ["i18n.js", "regras.js", "conteudo.js"],
       "run_at": "document_idle"
     }
   ]

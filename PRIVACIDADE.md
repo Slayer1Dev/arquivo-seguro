@@ -1,6 +1,8 @@
 # Política de privacidade: Arquivo Seguro
 
-Última atualização: 09/10/2026
+[Português](PRIVACIDADE.md) · [English](PRIVACY.md)
+
+Última atualização: 12/12/2026 (versão 1.2.0)
 
 A extensão Arquivo Seguro **não envia, compartilha nem vende dados**. Ela processa nomes e estados de downloads localmente, não tem servidor, não usa análise de uso (analytics) e não faz requisições de rede próprias.
 
@@ -15,7 +17,7 @@ O texto corrido das páginas, dos e-mails e das mensagens não é varrido. Em p�
 
 ## O que fica guardado
 
-Somente no seu navegador (`chrome.storage.local`): suas preferências, a lista dos últimos 30 alertas (nome do arquivo, site e horário), os dados necessários para decisões de download (nome, motivos, estado, horário de início e escolha) e um marcador temporário da pausa inicial enquanto o nome é identificado. O botão "Limpar" apaga a lista de alertas; remover a extensão apaga os dados locais dela.
+Somente no seu navegador (`chrome.storage.local`): suas preferências, a lista dos últimos 30 alertas (nome do arquivo, site, horário, número do download no navegador e se ele foi pausado ou só registrado), os dados necessários para decisões de download (nome, motivos, estado, horário de início e escolha) e um marcador temporário da pausa inicial enquanto o nome é identificado. O botão "Limpar" apaga a lista de alertas; remover a extensão apaga os dados locais dela.
 
 ## Permissões
 

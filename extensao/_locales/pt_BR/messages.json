@@ -1,0 +1,474 @@
+{
+  "nomeExtensao": {
+    "message": "Arquivo Seguro: alerta de anexo disfarçado"
+  },
+  "nomeCurto": {
+    "message": "Arquivo Seguro"
+  },
+  "descricaoExtensao": {
+    "message": "Avisa quando um anexo ou download finge ser PDF, mas é um script ou programa. Roda no seu computador, sem enviar dados."
+  },
+  "motivoFalsa": {
+    "message": "O nome sugere um arquivo $P1$, mas a extensão final é \".$P2$\".",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "motivoDirecao": {
+    "message": "O nome usa caracteres de direção que podem esconder a extensão final na tela."
+  },
+  "motivoOcultos": {
+    "message": "O nome contém caracteres ocultos que dificultam ver o tipo de arquivo."
+  },
+  "motivoEspacos": {
+    "message": "O nome tem muitos espaços ou underscores antes da extensão final."
+  },
+  "motivoLink": {
+    "message": "O link mostra um arquivo \".$P1$\", mas o que ele baixa é \"$P2$\".",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "motivoAtalho": {
+    "message": "O nome parece um documento, mas termina em um atalho ou comando (\".$P1$\").",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "motivoApp": {
+    "message": "O nome parece um documento de um aplicativo conhecido, mas termina em \".$P1$\".",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "motivoDocumento": {
+    "message": "O nome parece um documento, mas termina em \".$P1$\".",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "motivoExtensao": {
+    "message": "A extensão final \".$P1$\" indica $P2$; $P3$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "motivoEmail": {
+    "message": "Chegou por e-mail ou mensagem, o caminho mais usado nesse golpe."
+  },
+  "tipo_js": {
+    "message": "script JavaScript"
+  },
+  "tipo_jse": {
+    "message": "script JavaScript codificado"
+  },
+  "tipo_vbs": {
+    "message": "script VBScript"
+  },
+  "tipo_vbe": {
+    "message": "script VBScript codificado"
+  },
+  "tipo_wsf": {
+    "message": "script do Windows"
+  },
+  "tipo_wsh": {
+    "message": "script do Windows"
+  },
+  "tipo_hta": {
+    "message": "aplicativo HTML (HTA)"
+  },
+  "tipo_ps1": {
+    "message": "script PowerShell"
+  },
+  "tipo_bat": {
+    "message": "arquivo de comandos"
+  },
+  "tipo_cmd": {
+    "message": "arquivo de comandos"
+  },
+  "tipo_scr": {
+    "message": "programa (protetor de tela)"
+  },
+  "tipo_lnk": {
+    "message": "atalho do Windows"
+  },
+  "tipo_url": {
+    "message": "atalho de internet"
+  },
+  "tipo_scf": {
+    "message": "comando do Windows"
+  },
+  "tipo_psm1": {
+    "message": "módulo PowerShell"
+  },
+  "tipo_appref_ms": {
+    "message": "atalho para aplicativo"
+  },
+  "tipo_jar": {
+    "message": "programa Java"
+  },
+  "tipo_reg": {
+    "message": "alteração do Registro do Windows"
+  },
+  "tipo_svg": {
+    "message": "imagem SVG (pode conter script)"
+  },
+  "tipo_one": {
+    "message": "arquivo do OneNote"
+  },
+  "tipo_xlsb": {
+    "message": "planilha binária do Excel"
+  },
+  "categoria_script": {
+    "message": "arquivo que pode abrir conteúdo ativo"
+  },
+  "categoria_instalador": {
+    "message": "pacote ou programa"
+  },
+  "categoria_disco": {
+    "message": "imagem de disco"
+  },
+  "categoria_web": {
+    "message": "página ou imagem com conteúdo ativo"
+  },
+  "categoria_macro": {
+    "message": "documento que pode conter macros"
+  },
+  "categoria_compactado": {
+    "message": "arquivo compactado"
+  },
+  "risco_script": {
+    "message": "pode abrir um programa, comando ou conteúdo ativo."
+  },
+  "risco_instalador": {
+    "message": "pode instalar ou executar um programa."
+  },
+  "risco_disco": {
+    "message": "pode conter outros arquivos; o nome não mostra o conteúdo."
+  },
+  "risco_web": {
+    "message": "pode conter links ou conteúdo ativo."
+  },
+  "risco_macro": {
+    "message": "esse formato pode conter macros ou conteúdo ativo."
+  },
+  "risco_compactado": {
+    "message": "pode conter outros arquivos; o nome não mostra o conteúdo."
+  },
+  "nomeIndisponivel": {
+    "message": "Nome ainda não disponível"
+  },
+  "motivoRetomadaFalhou": {
+    "message": "O Chrome não confirmou a retomada automática. Confira o download antes de decidir."
+  },
+  "motivoNomeMudou": {
+    "message": "O nome mudou desde o primeiro aviso. Confira o nome atual antes de decidir."
+  },
+  "motivoConfirmarTodos": {
+    "message": "Você ativou a confirmação para todos os downloads."
+  },
+  "erroNaoPendente": {
+    "message": "Esta decisão não está mais pendente."
+  },
+  "erroIndisponivel": {
+    "message": "O download não está mais disponível."
+  },
+  "erroEspere": {
+    "message": "Espere os 10 segundos antes de confirmar."
+  },
+  "erroNaoPausado": {
+    "message": "Este download não está pausado ou não pode ser retomado."
+  },
+  "erroNaoContinuou": {
+    "message": "Não foi possível confirmar que o download continuou."
+  },
+  "msgLiberado": {
+    "message": "Download liberado por sua escolha."
+  },
+  "erroJaTerminou": {
+    "message": "O download já terminou. Se quiser, apague o arquivo sem abri-lo."
+  },
+  "erroJaInterrompido": {
+    "message": "Este download já foi interrompido."
+  },
+  "erroNaoCancelou": {
+    "message": "Não foi possível cancelar este download."
+  },
+  "erroTerminouAntesCancelar": {
+    "message": "O download terminou antes do cancelamento. Se quiser, apague o arquivo sem abri-lo."
+  },
+  "erroCancelamentoIncerto": {
+    "message": "Não foi possível confirmar o cancelamento. Confira a situação no navegador."
+  },
+  "msgCancelado": {
+    "message": "Download cancelado. Ele não será reiniciado."
+  },
+  "erroAcao": {
+    "message": "Ação desconhecida."
+  },
+  "paginaTituloAlto": {
+    "message": "Nome de arquivo suspeito nesta página"
+  },
+  "paginaTituloMedio": {
+    "message": "Atenção ao nome deste arquivo"
+  },
+  "paginaMais": {
+    "message": "E mais $P1$ arquivo(s) marcados na página.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "paginaConselhoAlto": {
+    "message": "Confirme o nome com quem enviou antes de baixar. Se já baixou, não abra sem verificar."
+  },
+  "paginaConselhoMedio": {
+    "message": "Só abra se você estava esperando este arquivo e confia em quem enviou."
+  },
+  "paginaRodape": {
+    "message": "Arquivo Seguro · análise feita no seu computador"
+  },
+  "botaoEntendi": {
+    "message": "Entendi"
+  },
+  "popupProtecao": {
+    "message": "Proteção ligada"
+  },
+  "popupProtecaoDica": {
+    "message": "Confere downloads e anexos de e-mail e WhatsApp Web."
+  },
+  "popupTodos": {
+    "message": "Verificar links de download em todos os sites"
+  },
+  "popupTodosDica": {
+    "message": "Opcional. O navegador vai pedir sua permissão."
+  },
+  "popupConfirmar": {
+    "message": "Pedir confirmação em TODO download"
+  },
+  "popupConfirmarDica": {
+    "message": "Desligado por padrão. Ligado: tenta pausar todos para sua decisão."
+  },
+  "popupPendentesTitulo": {
+    "message": "Downloads aguardando decisão"
+  },
+  "popupSemPendentes": {
+    "message": "Nenhum download aguardando decisão."
+  },
+  "popupAlertasTitulo": {
+    "message": "Alertas recentes"
+  },
+  "popupLimpar": {
+    "message": "Limpar"
+  },
+  "popupSemAlertas": {
+    "message": "Nenhum arquivo suspeito até agora."
+  },
+  "popupRodape": {
+    "message": "Tudo roda no seu computador. Nenhum dado é enviado."
+  },
+  "popupOrigemDownload": {
+    "message": "Download"
+  },
+  "popupOrigemDownloadLeve": {
+    "message": "Download (só aviso, sem pausa)"
+  },
+  "popupOrigemPagina": {
+    "message": "Visto na página"
+  },
+  "popupEstadoConcluido": {
+    "message": "Já concluído: confira antes de abrir"
+  },
+  "popupEstadoInterrompido": {
+    "message": "Interrompido pelo navegador"
+  },
+  "popupEstadoNaoRetoma": {
+    "message": "Pausado, mas não pode ser retomado agora"
+  },
+  "popupEstadoPausado": {
+    "message": "Pausado: escolha o que fazer"
+  },
+  "popupEstadoAndamento": {
+    "message": "Em andamento: pausa não confirmada"
+  },
+  "popupEstadoVerifique": {
+    "message": "Verifique a situação do download"
+  },
+  "popupAbrirAviso": {
+    "message": "Abrir aviso"
+  },
+  "popupNaoAbriu": {
+    "message": "Não consegui abrir"
+  },
+  "avisoTituloPagina": {
+    "message": "Arquivo Seguro: aviso"
+  },
+  "avisoVerificando": {
+    "message": "Verificando o download..."
+  },
+  "avisoCancelar": {
+    "message": "Cancelar download"
+  },
+  "avisoBaixar": {
+    "message": "Baixar mesmo assim"
+  },
+  "avisoApagar": {
+    "message": "Apagar o arquivo"
+  },
+  "avisoPasta": {
+    "message": "Mostrar na pasta"
+  },
+  "avisoManter": {
+    "message": "Manter, eu sei o que é"
+  },
+  "avisoDispensar": {
+    "message": "Dispensar aviso"
+  },
+  "avisoRodape": {
+    "message": "Arquivo Seguro · a análise é feita só pelo nome do arquivo, no seu computador. Nada é enviado."
+  },
+  "avisoInvalido": {
+    "message": "Aviso inválido"
+  },
+  "avisoSemValidarTempo": {
+    "message": "Não foi possível validar o tempo de espera deste aviso."
+  },
+  "avisoContagemUm": {
+    "message": "Você poderá escolher “Baixar mesmo assim” em $P1$ segundo.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "avisoContagemVarios": {
+    "message": "Você poderá escolher “Baixar mesmo assim” em $P1$ segundos.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "avisoTempoTerminou": {
+    "message": "O tempo de espera terminou. Confirme só se reconhecer este arquivo."
+  },
+  "avisoNaoPendenteTitulo": {
+    "message": "Este aviso não está mais pendente"
+  },
+  "avisoNaoPendenteTexto": {
+    "message": "A decisão já foi registrada ou o aviso foi removido."
+  },
+  "avisoOrigem": {
+    "message": "Download."
+  },
+  "avisoOrigemDe": {
+    "message": "Download de $P1$.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "avisoConselhoAlto": {
+    "message": "Não abra este arquivo sem verificar sua origem."
+  },
+  "avisoConselhoMedio": {
+    "message": "Só mantenha se estava esperando este arquivo e confia em quem enviou."
+  },
+  "avisoConselhoGeral": {
+    "message": "Confira o nome e a origem antes de decidir."
+  },
+  "avisoIndisponivelTitulo": {
+    "message": "Download não disponível"
+  },
+  "avisoIndisponivelTexto": {
+    "message": "O navegador não encontrou mais este download."
+  },
+  "avisoConcluidoTitulo": {
+    "message": "Download já concluído"
+  },
+  "avisoTerminouAntesTitulo": {
+    "message": "Download terminou antes da pausa"
+  },
+  "avisoConcluidoTexto": {
+    "message": "O arquivo foi baixado. Ele não foi bloqueado; você pode apagá-lo sem abrir."
+  },
+  "avisoInterrompidoTitulo": {
+    "message": "Download interrompido"
+  },
+  "avisoInterrompidoTexto": {
+    "message": "O navegador interrompeu este download. Esta janela não pode retomá-lo."
+  },
+  "avisoPausadoSuspeito": {
+    "message": "Download suspeito pausado"
+  },
+  "avisoPausadoConfirmar": {
+    "message": "Download pausado para confirmar"
+  },
+  "avisoPausadoTexto": {
+    "message": "O download está pausado. Fechar esta janela não o libera."
+  },
+  "avisoPausadoNaoRetoma": {
+    "message": "O download está pausado, mas o navegador não permite retomá-lo agora. Você ainda pode cancelá-lo."
+  },
+  "avisoPausaNaoConfirmadaTitulo": {
+    "message": "Não foi possível confirmar a pausa"
+  },
+  "avisoPausaNaoConfirmadaTexto": {
+    "message": "O download ainda está em andamento. Você pode tentar cancelá-lo, mas ele pode terminar antes."
+  },
+  "avisoCanceladoTitulo": {
+    "message": "Download cancelado"
+  },
+  "avisoLiberadoTitulo": {
+    "message": "Download liberado"
+  },
+  "avisoPodeFechar": {
+    "message": "$P1$ Pode fechar esta janela.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "avisoErroDecisao": {
+    "message": "Não foi possível registrar a decisão."
+  },
+  "avisoErroExtensao": {
+    "message": "Não foi possível falar com a extensão. Tente de novo."
+  },
+  "avisoApagadoTitulo": {
+    "message": "Arquivo apagado"
+  },
+  "avisoApagadoTexto": {
+    "message": "O arquivo foi apagado. Pode fechar esta janela."
+  },
+  "avisoErroApagar": {
+    "message": "Não consegui apagar sozinho. Mostre a pasta e apague o arquivo sem abrir."
+  }
+}

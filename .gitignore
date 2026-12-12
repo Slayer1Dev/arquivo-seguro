@@ -11,3 +11,6 @@ teste/.chrome-validacao.mjs
 
 # Rascunhos internos
 PROMPT-DAYBREAK.md
+
+# Pacote gerado por npm run pacote
+dist/

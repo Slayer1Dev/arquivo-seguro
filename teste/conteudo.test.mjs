@@ -4,6 +4,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 
+import { fonteI18n, mensagensPt } from './apoio/idioma.mjs';
+
 const regras = readFileSync(new URL('../extensao/regras.js', import.meta.url), 'utf8');
 const conteudo = readFileSync(new URL('../extensao/conteudo.js', import.meta.url), 'utf8');
 
@@ -118,13 +120,14 @@ function criarPagina(hostname) {
   };
   contexto.window = contexto;
   contexto.self = contexto;
+  contexto.ArquivoSeguroMensagens = mensagensPt;
   const adicionar = (tag, atributos = {}, texto = '', pai = body) => {
     const el = pai.appendChild(new Elemento(tag));
     for (const [nome, valor] of Object.entries(atributos)) el.setAttribute(nome, valor);
     el.textContent = texto;
     return el;
   };
-  const iniciar = () => { runInNewContext(regras, contexto); runInNewContext(conteudo, contexto); };
+  const iniciar = () => { runInNewContext(fonteI18n, contexto); runInNewContext(regras, contexto); runInNewContext(conteudo, contexto); };
   const mutar = () => {
     observadores.forEach((o) => o.callback([]));
     while (timers.length) timers.shift()();

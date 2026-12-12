@@ -1,0 +1,474 @@
+{
+  "nomeExtensao": {
+    "message": "Arquivo Seguro: disguised attachment alert"
+  },
+  "nomeCurto": {
+    "message": "Arquivo Seguro"
+  },
+  "descricaoExtensao": {
+    "message": "Warns when an attachment or download pretends to be a PDF but is a script or program. Runs on your computer and sends no data."
+  },
+  "motivoFalsa": {
+    "message": "The name suggests a $P1$ file, but the final extension is \".$P2$\".",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "motivoDirecao": {
+    "message": "The name uses text-direction characters that can hide the final extension on screen."
+  },
+  "motivoOcultos": {
+    "message": "The name contains hidden characters that make the file type hard to see."
+  },
+  "motivoEspacos": {
+    "message": "The name has many spaces or underscores before the final extension."
+  },
+  "motivoLink": {
+    "message": "The link shows a \".$P1$\" file, but it downloads \"$P2$\".",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "motivoAtalho": {
+    "message": "The name looks like a document, but it ends in a shortcut or command (\".$P1$\").",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "motivoApp": {
+    "message": "The name looks like a document from a well-known application, but it ends in \".$P1$\".",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "motivoDocumento": {
+    "message": "The name looks like a document, but it ends in \".$P1$\".",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "motivoExtensao": {
+    "message": "The final extension \".$P1$\" means $P2$; $P3$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "motivoEmail": {
+    "message": "It came by email or message, the most common route for this scam."
+  },
+  "tipo_js": {
+    "message": "a JavaScript script"
+  },
+  "tipo_jse": {
+    "message": "an encoded JavaScript script"
+  },
+  "tipo_vbs": {
+    "message": "a VBScript script"
+  },
+  "tipo_vbe": {
+    "message": "an encoded VBScript script"
+  },
+  "tipo_wsf": {
+    "message": "a Windows script"
+  },
+  "tipo_wsh": {
+    "message": "a Windows script"
+  },
+  "tipo_hta": {
+    "message": "an HTML application (HTA)"
+  },
+  "tipo_ps1": {
+    "message": "a PowerShell script"
+  },
+  "tipo_bat": {
+    "message": "a command file"
+  },
+  "tipo_cmd": {
+    "message": "a command file"
+  },
+  "tipo_scr": {
+    "message": "a program (screen saver)"
+  },
+  "tipo_lnk": {
+    "message": "a Windows shortcut"
+  },
+  "tipo_url": {
+    "message": "an internet shortcut"
+  },
+  "tipo_scf": {
+    "message": "a Windows command file"
+  },
+  "tipo_psm1": {
+    "message": "a PowerShell module"
+  },
+  "tipo_appref_ms": {
+    "message": "an application shortcut"
+  },
+  "tipo_jar": {
+    "message": "a Java program"
+  },
+  "tipo_reg": {
+    "message": "a Windows Registry change"
+  },
+  "tipo_svg": {
+    "message": "an SVG image (it can contain script)"
+  },
+  "tipo_one": {
+    "message": "a OneNote file"
+  },
+  "tipo_xlsb": {
+    "message": "a binary Excel workbook"
+  },
+  "categoria_script": {
+    "message": "a file that can open active content"
+  },
+  "categoria_instalador": {
+    "message": "a package or program"
+  },
+  "categoria_disco": {
+    "message": "a disk image"
+  },
+  "categoria_web": {
+    "message": "a page or image with active content"
+  },
+  "categoria_macro": {
+    "message": "a document that can contain macros"
+  },
+  "categoria_compactado": {
+    "message": "a compressed archive"
+  },
+  "risco_script": {
+    "message": "it can open a program, command or active content."
+  },
+  "risco_instalador": {
+    "message": "it can install or run a program."
+  },
+  "risco_disco": {
+    "message": "it can hold other files; the name does not show what is inside."
+  },
+  "risco_web": {
+    "message": "it can contain links or active content."
+  },
+  "risco_macro": {
+    "message": "this format can contain macros or active content."
+  },
+  "risco_compactado": {
+    "message": "it can hold other files; the name does not show what is inside."
+  },
+  "nomeIndisponivel": {
+    "message": "Name not available yet"
+  },
+  "motivoRetomadaFalhou": {
+    "message": "Chrome did not confirm the automatic resume. Check the download before deciding."
+  },
+  "motivoNomeMudou": {
+    "message": "The name changed since the first warning. Check the current name before deciding."
+  },
+  "motivoConfirmarTodos": {
+    "message": "You turned on confirmation for every download."
+  },
+  "erroNaoPendente": {
+    "message": "This decision is no longer pending."
+  },
+  "erroIndisponivel": {
+    "message": "The download is no longer available."
+  },
+  "erroEspere": {
+    "message": "Wait the 10 seconds before confirming."
+  },
+  "erroNaoPausado": {
+    "message": "This download is not paused or cannot be resumed."
+  },
+  "erroNaoContinuou": {
+    "message": "Could not confirm that the download resumed."
+  },
+  "msgLiberado": {
+    "message": "Download allowed by your choice."
+  },
+  "erroJaTerminou": {
+    "message": "The download has already finished. If you want, delete the file without opening it."
+  },
+  "erroJaInterrompido": {
+    "message": "This download was already interrupted."
+  },
+  "erroNaoCancelou": {
+    "message": "Could not cancel this download."
+  },
+  "erroTerminouAntesCancelar": {
+    "message": "The download finished before it could be canceled. If you want, delete the file without opening it."
+  },
+  "erroCancelamentoIncerto": {
+    "message": "Could not confirm the cancellation. Check the download in your browser."
+  },
+  "msgCancelado": {
+    "message": "Download canceled. It will not restart."
+  },
+  "erroAcao": {
+    "message": "Unknown action."
+  },
+  "paginaTituloAlto": {
+    "message": "Suspicious file name on this page"
+  },
+  "paginaTituloMedio": {
+    "message": "Check this file name"
+  },
+  "paginaMais": {
+    "message": "And $P1$ more file(s) marked on the page.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "paginaConselhoAlto": {
+    "message": "Confirm the name with the sender before downloading. If you already downloaded it, do not open it without checking."
+  },
+  "paginaConselhoMedio": {
+    "message": "Only open it if you were expecting this file and trust the sender."
+  },
+  "paginaRodape": {
+    "message": "Arquivo Seguro · checked on your computer"
+  },
+  "botaoEntendi": {
+    "message": "Got it"
+  },
+  "popupProtecao": {
+    "message": "Protection on"
+  },
+  "popupProtecaoDica": {
+    "message": "Checks downloads and attachments in webmail and WhatsApp Web."
+  },
+  "popupTodos": {
+    "message": "Check download links on every site"
+  },
+  "popupTodosDica": {
+    "message": "Optional. Your browser will ask for permission."
+  },
+  "popupConfirmar": {
+    "message": "Ask before EVERY download"
+  },
+  "popupConfirmarDica": {
+    "message": "Off by default. When on, it tries to pause every download for your decision."
+  },
+  "popupPendentesTitulo": {
+    "message": "Downloads waiting for a decision"
+  },
+  "popupSemPendentes": {
+    "message": "No downloads waiting for a decision."
+  },
+  "popupAlertasTitulo": {
+    "message": "Recent alerts"
+  },
+  "popupLimpar": {
+    "message": "Clear"
+  },
+  "popupSemAlertas": {
+    "message": "No suspicious files so far."
+  },
+  "popupRodape": {
+    "message": "Everything runs on your computer. No data is sent."
+  },
+  "popupOrigemDownload": {
+    "message": "Download"
+  },
+  "popupOrigemDownloadLeve": {
+    "message": "Download (alert only, not paused)"
+  },
+  "popupOrigemPagina": {
+    "message": "Seen on a page"
+  },
+  "popupEstadoConcluido": {
+    "message": "Already finished: check before opening"
+  },
+  "popupEstadoInterrompido": {
+    "message": "Interrupted by the browser"
+  },
+  "popupEstadoNaoRetoma": {
+    "message": "Paused, but it cannot be resumed now"
+  },
+  "popupEstadoPausado": {
+    "message": "Paused: choose what to do"
+  },
+  "popupEstadoAndamento": {
+    "message": "In progress: pause not confirmed"
+  },
+  "popupEstadoVerifique": {
+    "message": "Check the download status"
+  },
+  "popupAbrirAviso": {
+    "message": "Open warning"
+  },
+  "popupNaoAbriu": {
+    "message": "Could not open it"
+  },
+  "avisoTituloPagina": {
+    "message": "Arquivo Seguro: warning"
+  },
+  "avisoVerificando": {
+    "message": "Checking the download..."
+  },
+  "avisoCancelar": {
+    "message": "Cancel download"
+  },
+  "avisoBaixar": {
+    "message": "Download anyway"
+  },
+  "avisoApagar": {
+    "message": "Delete the file"
+  },
+  "avisoPasta": {
+    "message": "Show in folder"
+  },
+  "avisoManter": {
+    "message": "Keep it, I know what it is"
+  },
+  "avisoDispensar": {
+    "message": "Dismiss warning"
+  },
+  "avisoRodape": {
+    "message": "Arquivo Seguro · the check uses only the file name, on your computer. Nothing is sent."
+  },
+  "avisoInvalido": {
+    "message": "Invalid warning"
+  },
+  "avisoSemValidarTempo": {
+    "message": "Could not validate the waiting time for this warning."
+  },
+  "avisoContagemUm": {
+    "message": "You can choose “Download anyway” in $P1$ second.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "avisoContagemVarios": {
+    "message": "You can choose “Download anyway” in $P1$ seconds.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "avisoTempoTerminou": {
+    "message": "The waiting time is over. Confirm only if you recognize this file."
+  },
+  "avisoNaoPendenteTitulo": {
+    "message": "This warning is no longer pending"
+  },
+  "avisoNaoPendenteTexto": {
+    "message": "The decision was already recorded or the warning was removed."
+  },
+  "avisoOrigem": {
+    "message": "Download."
+  },
+  "avisoOrigemDe": {
+    "message": "Download from $P1$.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "avisoConselhoAlto": {
+    "message": "Do not open this file without checking where it came from."
+  },
+  "avisoConselhoMedio": {
+    "message": "Only keep it if you were expecting this file and trust the sender."
+  },
+  "avisoConselhoGeral": {
+    "message": "Check the name and source before deciding."
+  },
+  "avisoIndisponivelTitulo": {
+    "message": "Download not available"
+  },
+  "avisoIndisponivelTexto": {
+    "message": "The browser can no longer find this download."
+  },
+  "avisoConcluidoTitulo": {
+    "message": "Download already finished"
+  },
+  "avisoTerminouAntesTitulo": {
+    "message": "Download finished before the pause"
+  },
+  "avisoConcluidoTexto": {
+    "message": "The file was downloaded. It was not blocked; you can delete it without opening it."
+  },
+  "avisoInterrompidoTitulo": {
+    "message": "Download interrupted"
+  },
+  "avisoInterrompidoTexto": {
+    "message": "The browser interrupted this download. This window cannot resume it."
+  },
+  "avisoPausadoSuspeito": {
+    "message": "Suspicious download paused"
+  },
+  "avisoPausadoConfirmar": {
+    "message": "Download paused for confirmation"
+  },
+  "avisoPausadoTexto": {
+    "message": "The download is paused. Closing this window does not release it."
+  },
+  "avisoPausadoNaoRetoma": {
+    "message": "The download is paused, but the browser cannot resume it now. You can still cancel it."
+  },
+  "avisoPausaNaoConfirmadaTitulo": {
+    "message": "Could not confirm the pause"
+  },
+  "avisoPausaNaoConfirmadaTexto": {
+    "message": "The download is still in progress. You can try to cancel it, but it may finish first."
+  },
+  "avisoCanceladoTitulo": {
+    "message": "Download canceled"
+  },
+  "avisoLiberadoTitulo": {
+    "message": "Download allowed"
+  },
+  "avisoPodeFechar": {
+    "message": "$P1$ You can close this window.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "avisoErroDecisao": {
+    "message": "Could not record the decision."
+  },
+  "avisoErroExtensao": {
+    "message": "Could not reach the extension. Try again."
+  },
+  "avisoApagadoTitulo": {
+    "message": "File deleted"
+  },
+  "avisoApagadoTexto": {
+    "message": "The file was deleted. You can close this window."
+  },
+  "avisoErroApagar": {
+    "message": "Could not delete it automatically. Show the folder and delete the file without opening it."
+  }
+}

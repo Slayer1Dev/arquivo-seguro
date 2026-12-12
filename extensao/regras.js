@@ -21,31 +21,15 @@
   const DOC_FORTE = ['pdf', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'jpg', 'jpeg', 'png'];
 
   // Palavra de documento só é indício quando a extensão final tem outro significado.
-  const ISCA = /(?:^|[\s._-])(?:boleto|fatura|nota[\s_-]?fiscal|nf-?e|danfe|comprovante|or[cç]amento|contrato|intima[cç][aã]o|curr[ií]culo|invoice|receipt)(?=$|[\s._-])/i;
+  const ISCA = /(?:^|[\s._-])(?:boleto|fatura|nota[\s_-]?fiscal|nf-?e|danfe|comprovante|or[cç]amento|contrato|intima[cç][aã]o|curr[ií]culo|invoice|receipt|payment|remittance|statement)(?=$|[\s._-])/i;
   const PDF_NO_FIM = /(?:^|[\s._-])pdf$/i;
   const APP_CONHECIDO = /(?:^|[\s._-])(?:adobe(?:[\s_-]+(?:reader|acrobat))?|microsoft[\s_-]+(?:word|excel|powerpoint)|google[\s_-]+docs|whatsapp|chrome)(?=$|[\s._-])/i;
   const APARENCIA_DOCUMENTO = /(?:^|[\s._-])(?:documento|planilha|apresenta[cç][aã]o|anexo|arquivo)(?=$|[\s._-])/i;
 
-  const DESCRICAO = {
-    js: 'script JavaScript', jse: 'script JavaScript codificado', vbs: 'script VBScript', vbe: 'script VBScript codificado',
-    wsf: 'script do Windows', wsh: 'script do Windows', hta: 'aplicativo HTML (HTA)', ps1: 'script PowerShell',
-    bat: 'arquivo de comandos', cmd: 'arquivo de comandos', scr: 'programa (protetor de tela)', lnk: 'atalho do Windows',
-    url: 'atalho de internet', scf: 'comando do Windows', psm1: 'módulo PowerShell',
-    'appref-ms': 'atalho para aplicativo', jar: 'programa Java', reg: 'alteração do Registro do Windows',
-    svg: 'imagem SVG (pode conter script)', one: 'arquivo do OneNote', xlsb: 'planilha binária do Excel'
-  };
-  const DESCRICAO_CATEGORIA = {
-    script: 'arquivo que pode abrir conteúdo ativo', instalador: 'pacote ou programa', disco: 'imagem de disco',
-    web: 'página ou imagem com conteúdo ativo', macro: 'documento que pode conter macros', compactado: 'arquivo compactado'
-  };
-  const RISCO = {
-    script: 'pode abrir um programa, comando ou conteúdo ativo.',
-    instalador: 'pode instalar ou executar um programa.',
-    disco: 'pode conter outros arquivos; o nome não mostra o conteúdo.',
-    web: 'pode conter links ou conteúdo ativo.',
-    macro: 'esse formato pode conter macros ou conteúdo ativo.',
-    compactado: 'pode conter outros arquivos; o nome não mostra o conteúdo.'
-  };
+  // Tipos com descrição própria; os demais usam a descrição da categoria. Textos em _locales.
+  const COM_DESCRICAO = ['js', 'jse', 'vbs', 'vbe', 'wsf', 'wsh', 'hta', 'ps1', 'bat', 'cmd', 'scr', 'lnk', 'url', 'scf',
+    'psm1', 'appref-ms', 'jar', 'reg', 'svg', 'one', 'xlsb'];
+  const t = function (chave, subs) { return raiz.ArquivoSeguroI18n.t(chave, subs); };
 
   const HOSTS_MENSAGEM = ['mail.google.com', 'outlook.live.com', 'outlook.office.com', 'outlook.office365.com',
     'mail.yahoo.com', 'mail.proton.me', 'mail.zoho.com', 'web.whatsapp.com'];
@@ -78,7 +62,7 @@
   /**
    * @param {string} bruto nome ou caminho do arquivo
    * @param {{deEmail?: boolean, textoVisivel?: string}} [ctx]
-   * @returns {null | {nome, ext, categoria, tipo, nivel: 'alto'|'medio', disfarcado: boolean, motivos: string[]}}
+   * @returns {null | {nome, ext, categoria, tipo, nivel: 'alto'|'medio', disfarcado: boolean, pausar: boolean, motivos: string[]}}
    */
   function analisarNome(bruto, ctx) {
     ctx = ctx || {};
@@ -93,7 +77,7 @@
     const categoria = categoriaDe(ext);
     if (!categoria) return null;
 
-    const tipo = DESCRICAO[ext] || DESCRICAO_CATEGORIA[categoria];
+    const tipo = COM_DESCRICAO.includes(ext) ? t('tipo_' + ext.replace('-', '_')) : t('categoria_' + categoria);
     const motivos = [];
     let disfarcado = false;
 
@@ -106,18 +90,18 @@
       ? penultima[1].toLowerCase() : null;
     if (falsa && DOCUMENTO.includes(falsa) && (categoria !== 'compactado' || DOC_FORTE.includes(falsa))) {
       disfarcado = true;
-      motivos.push('O nome sugere um arquivo ' + falsa.toUpperCase() + ', mas a extensão final é ".' + ext + '".');
+      motivos.push(t('motivoFalsa', [falsa.toUpperCase(), ext]));
     }
     if (INVERSOR.test(original)) {
       disfarcado = true;
-      motivos.push('O nome usa caracteres de direção que podem esconder a extensão final na tela.');
+      motivos.push(t('motivoDirecao'));
     } else if (TEM_INVISIVEL.test(m[1]) || TEM_CONTROLE.test(m[1])) {
       disfarcado = true;
-      motivos.push('O nome contém caracteres ocultos que dificultam ver o tipo de arquivo.');
+      motivos.push(t('motivoOcultos'));
     }
     if (/[\s_]{4,}$/.test(base)) {
       disfarcado = true;
-      motivos.push('O nome tem muitos espaços ou underscores antes da extensão final.');
+      motivos.push(t('motivoEspacos'));
     }
     // Um link para uma página (.html) com texto "arquivo.pdf" é comum e legítimo; para o resto, não.
     if (ctx.textoVisivel && categoria !== 'web') {
@@ -126,7 +110,7 @@
       const extVisivel = mv && mv[1].toLowerCase();
       if (extVisivel && DOCUMENTO.includes(extVisivel) && extVisivel !== ext) {
         disfarcado = true;
-        motivos.push('O link mostra um arquivo ".' + extVisivel + '", mas o que ele baixa é "' + nome + '".');
+        motivos.push(t('motivoLink', [extVisivel, nome]));
       }
     }
 
@@ -135,16 +119,14 @@
     const atalho = ['lnk', 'url', 'scf', 'appref-ms'].includes(ext);
     if (atalho && !disfarcado && (isca || imitaAplicativo)) {
       disfarcado = true;
-      motivos.push('O nome parece um documento, mas termina em um atalho ou comando (".' + ext + '").');
+      motivos.push(t('motivoAtalho', ext));
     }
     // Imagens de disco e compactados comuns têm usos legítimos; palavra como
     // "boleto" sozinha também pode nomear um ZIP de documentos.
     if ((categoria === 'compactado' || categoria === 'disco' || atalho) && !disfarcado) return null;
 
     if (!disfarcado && (categoria === 'script' || categoria === 'instalador') && (isca || imitaAplicativo)) {
-      motivos.push(imitaAplicativo
-        ? 'O nome parece um documento de um aplicativo conhecido, mas termina em ".' + ext + '".'
-        : 'O nome parece um documento, mas termina em ".' + ext + '".');
+      motivos.push(t(imitaAplicativo ? 'motivoApp' : 'motivoDocumento', ext));
     }
 
     let nivel = null;
@@ -154,10 +136,14 @@
     else if (ctx.deEmail) nivel = 'medio';
     if (!nivel) return null;
 
-    motivos.push('A extensão final ".' + ext + '" indica ' + tipo + '; ' + RISCO[categoria]);
-    if (ctx.deEmail) motivos.push('Chegou por e-mail ou mensagem, o caminho mais usado nesse golpe.');
+    motivos.push(t('motivoExtensao', [ext, tipo, t('risco_' + categoria)]));
+    if (ctx.deEmail) motivos.push(t('motivoEmail'));
 
-    return { nome: nome, ext: ext, categoria: categoria, tipo: tipo, nivel: nivel, disfarcado: disfarcado, motivos: motivos };
+    // Script comum baixado de um site (jquery.min.js, instalar.bat) vira só registro no popup.
+    // Pausa com espera fica para disfarce, nível alto ou arquivo vindo de e-mail ou mensagem.
+    const pausar = nivel === 'alto' || disfarcado || !!ctx.deEmail;
+
+    return { nome: nome, ext: ext, categoria: categoria, tipo: tipo, nivel: nivel, disfarcado: disfarcado, pausar: pausar, motivos: motivos };
   }
 
   /** Analisa um link pelo arquivo que ele entrega (atributo download ou fim do caminho da URL). */

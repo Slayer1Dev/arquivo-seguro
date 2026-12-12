@@ -13,11 +13,16 @@
 <body>
 <h1>Teste de download</h1>
 <p>Cada botão baixa somente texto ou comentário <strong>inofensivo</strong>. O nome do arquivo é o objeto do teste; nenhum exemplo é um programa, atalho, pacote, documento com macro ou PDF funcional.</p>
+<p>Acrescente <code>?lento=1</code> ao endereço de uma isca para o servidor entregá-la devagar e a pausa aparecer.</p>
 <p>Com a confirmação geral desligada, os nomes suspeitos devem pedir decisão. Os controles não devem abrir aviso por nome. Com a confirmação geral ligada, todos devem pedir decisão.</p>
 
 <div class="item">
   <strong>Boleto_Outubro.pdf.js</strong> — <span class="esperado">deve avisar: ALTO</span><br>
   <a class="botao" href="iscas/Boleto_Outubro.pdf.js" download="Boleto_Outubro.pdf.js">Baixar</a>
+</div>
+<div class="item">
+  <strong>Invoice_October.pdf.js</strong> — <span class="esperado">deve avisar: ALTO (isca em inglês)</span><br>
+  <a class="botao" href="iscas/Invoice_October.pdf.js" download="Invoice_October.pdf.js">Baixar</a>
 </div>
 <div class="item">
   <strong>Nota_Fiscal_4471.pdf.hta</strong> — <span class="esperado">deve avisar: ALTO</span><br>
@@ -62,6 +67,10 @@
 <div class="item">
   <strong>planilha.xlsm</strong> — <span class="esperado">NÃO deve avisar só pelo nome (formato capaz de conter macros; conteúdo de teste é texto)</span><br>
   <a class="botao" href="iscas/planilha.xlsm" download="planilha.xlsm">Baixar</a>
+</div>
+<div class="item">
+  <strong>biblioteca.min.js</strong> — <span class="esperado">NÃO deve pausar (script comum de site): só entra nos alertas recentes do popup</span><br>
+  <a class="botao" href="iscas/biblioteca.min.js" download="biblioteca.min.js">Baixar</a>
 </div>
 
 <hr>

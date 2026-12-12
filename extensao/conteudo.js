@@ -6,6 +6,7 @@
   window.__arquivoSeguroAtivo = true;
 
   const R = self.ArquivoSeguroRegras;
+  const t = self.ArquivoSeguroI18n.t;
   const naExtensao = typeof chrome !== 'undefined' && !!(chrome.runtime && chrome.runtime.id);
   const deEmail = R.ehWebmail(location.hostname);
   const ID_AVISO = 'arquivo-seguro-aviso';
@@ -139,20 +140,20 @@
     `));
     const caixa = criar('div', 'caixa' + (alto ? ' alto' : ''));
     caixa.setAttribute('role', 'alert');
-    caixa.appendChild(criar('h1', '', alto ? 'Nome de arquivo suspeito nesta página' : 'Atenção ao nome deste arquivo'));
+    caixa.appendChild(criar('h1', '', t(alto ? 'paginaTituloAlto' : 'paginaTituloMedio')));
     lista.slice(0, 3).forEach((a) => {
       caixa.appendChild(criar('div', 'nome', a.nome));
       const ul = criar('ul');
       a.motivos.forEach((motivo) => ul.appendChild(criar('li', '', motivo)));
       caixa.appendChild(ul);
     });
-    if (lista.length > 3) caixa.appendChild(criar('div', '', 'E mais ' + (lista.length - 3) + ' arquivo(s) marcados na página.'));
+    if (lista.length > 3) caixa.appendChild(criar('div', '', t('paginaMais', lista.length - 3)));
     caixa.appendChild(criar('div', 'conselho', alto
-      ? 'Confirme o nome com quem enviou antes de baixar. Se já baixou, não abra sem verificar.'
-      : 'Só abra se você estava esperando este arquivo e confia em quem enviou.'));
+      ? t('paginaConselhoAlto')
+      : t('paginaConselhoMedio')));
     const rodape = criar('div', 'rodape');
-    rodape.appendChild(criar('small', '', 'Arquivo Seguro · análise feita no seu computador'));
-    const botao = criar('button', '', 'Entendi');
+    rodape.appendChild(criar('small', '', t('paginaRodape')));
+    const botao = criar('button', '', t('botaoEntendi'));
     botao.type = 'button';
     botao.addEventListener('click', () => {
       lista.forEach((a) => dispensados.add(a.nome));

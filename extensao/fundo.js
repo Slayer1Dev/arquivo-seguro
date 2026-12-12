@@ -1,7 +1,8 @@
 // Service worker: tenta pausar downloads para decisão e guarda os alertas no navegador.
-importScripts('regras.js');
+importScripts('i18n.js', 'regras.js');
 
 const R = self.ArquivoSeguroRegras;
+const t = self.ArquivoSeguroI18n.t;
 const TODOS_OS_SITES = { origins: ['*://*/*'] };
 const ID_SCRIPT = 'arquivo-seguro-todos';
 const MAX_HISTORICO = 30;
@@ -78,10 +79,10 @@ async function concluirTriagem(id) {
     if (item && item.state === 'in_progress' && item.paused) {
       // Nunca deixe um arquivo comum preso em silêncio se a retomada automática falhar.
       await chrome.storage.local.set({ [chaveDe(id)]: {
-        id, inicio: Date.now(), nome: R.limparNome(item.filename) || 'Nome ainda não disponível',
+        id, inicio: Date.now(), nome: R.limparNome(item.filename) || t('nomeIndisponivel'),
         site: R.hostDe(item.referrer) || R.hostDe(item.finalUrl || item.url),
         nivel: 'geral', suspeito: false,
-        motivos: ['O Chrome não confirmou a retomada automática. Confira o download antes de decidir.'],
+        motivos: [t('motivoRetomadaFalhou')],
         estado: item.state, pausado: true, podeRetomar: item.canResume === true, foiPausado: true
       } });
       await abrirAviso(id, false);
@@ -179,12 +180,19 @@ async function verificarDownload(id, eventoItem) {
   }
 
   const nomeBruto = (eventoItem && eventoItem.filename) || item.filename || '';
-  const nome = R.limparNome(nomeBruto) || (atual && atual.nome) || 'Nome ainda não disponível';
+  const nome = R.limparNome(nomeBruto) || (atual && atual.nome) || t('nomeIndisponivel');
   const deEmail = [item.referrer, item.url, item.finalUrl].some(R.ehWebmailUrl);
   const resultado = nomeBruto ? R.analisarNome(nomeBruto, { deEmail }) : null;
-  if (!atual && !resultado && !confirmarTodos) return false;
-
   const site = R.hostDe(item.referrer) || R.hostDe(item.finalUrl || item.url);
+  // Alerta sem pausa (script comum de um site): entra no histórico e o download segue.
+  if (resultado && !resultado.pausar && !(atual && atual.suspeito)) {
+    await enfileirar(() => registrar({
+      nome: resultado.nome, nivel: resultado.nivel, tipo: resultado.tipo, origem: 'download', site,
+      downloadId: id, semPausa: true
+    }));
+  }
+  if (!atual && !(resultado && resultado.pausar) && !confirmarTodos) return false;
+
   const mudouNome = !!atual && atual.nome !== nome;
   const pendencia = atual ? { ...atual } : { id, inicio: Date.now() };
   pendencia.nome = nome;
@@ -196,8 +204,8 @@ async function verificarDownload(id, eventoItem) {
   } else if (!atual || mudouNome) {
     pendencia.nivel = 'geral';
     pendencia.motivos = mudouNome && atual.suspeito
-      ? ['O nome mudou desde o primeiro aviso. Confira o nome atual antes de decidir.']
-      : ['Você ativou a confirmação para todos os downloads.'];
+      ? [t('motivoNomeMudou')]
+      : [t('motivoConfirmarTodos')];
     pendencia.suspeito = false;
   }
 
@@ -213,9 +221,9 @@ async function verificarDownload(id, eventoItem) {
   pendencia.foiPausado = !!pendencia.foiPausado || pendencia.pausado;
   await chrome.storage.local.set({ [chaveDe(id)]: pendencia });
 
-  if (resultado && (!atual || !atual.suspeito)) {
+  if (resultado && resultado.pausar && (!atual || !atual.suspeito)) {
     await enfileirar(() => registrar({
-      nome: resultado.nome, nivel: resultado.nivel, tipo: resultado.tipo, origem: 'download', site
+      nome: resultado.nome, nivel: resultado.nivel, tipo: resultado.tipo, origem: 'download', site, downloadId: id
     }));
   }
   return !atual;
@@ -246,17 +254,17 @@ async function abrirAviso(id, focar) {
 
 async function decidirDownload(id, acao) {
   const pendencia = await obterPendencia(id);
-  if (!pendencia || pendencia.decisao) return { ok: false, erro: 'Esta decisão não está mais pendente.' };
+  if (!pendencia || pendencia.decisao) return { ok: false, erro: t('erroNaoPendente') };
   let item = await buscarDownload(id);
-  if (!item) return { ok: false, erro: 'O download não está mais disponível.' };
+  if (!item) return { ok: false, erro: t('erroIndisponivel') };
 
   if (acao === 'baixar') {
     if (!Number.isFinite(pendencia.inicio) || Date.now() - pendencia.inicio < ESPERA_CONFIRMACAO) {
-      return { ok: false, erro: 'Espere os 10 segundos antes de confirmar.' };
+      return { ok: false, erro: t('erroEspere') };
     }
     if (item.state !== 'in_progress' || !item.paused || !item.canResume) {
       await verificarDownload(id);
-      return { ok: false, erro: 'Este download não está pausado ou não pode ser retomado.' };
+      return { ok: false, erro: t('erroNaoPausado') };
     }
     // Grave antes de resume(): onChanged pode chegar enquanto a API ainda responde.
     // O marcador impede que a própria extensão pause de novo o download liberado.
@@ -267,36 +275,36 @@ async function decidirDownload(id, acao) {
       const { decisao, ...pendenteDeNovo } = pendencia;
       await chrome.storage.local.set({ [chaveDe(id)]: pendenteDeNovo });
       await verificarDownload(id);
-      return { ok: false, erro: 'Não foi possível confirmar que o download continuou.' };
+      return { ok: false, erro: t('erroNaoContinuou') };
     }
     await chrome.storage.local.set({ [chaveDe(id)]: { id, inicio: pendencia.inicio, decisao: 'liberado', estado: item.state } });
-    return { ok: true, mensagem: 'Download liberado por sua escolha.' };
+    return { ok: true, mensagem: t('msgLiberado') };
   }
 
   if (acao === 'cancelar') {
     if (item.state !== 'in_progress') {
       await verificarDownload(id);
       return { ok: false, erro: item.state === 'complete'
-        ? 'O download já terminou. Se quiser, apague o arquivo sem abri-lo.'
-        : 'Este download já foi interrompido.' };
+        ? t('erroJaTerminou')
+        : t('erroJaInterrompido') };
     }
     try { await chrome.downloads.cancel(id); } catch (erro) {
       await verificarDownload(id);
-      return { ok: false, erro: 'Não foi possível cancelar este download.' };
+      return { ok: false, erro: t('erroNaoCancelou') };
     }
     item = await buscarDownload(id);
     if (item && item.state === 'complete') {
       await verificarDownload(id);
-      return { ok: false, erro: 'O download terminou antes do cancelamento. Se quiser, apague o arquivo sem abri-lo.' };
+      return { ok: false, erro: t('erroTerminouAntesCancelar') };
     }
     if (!item || item.state !== 'interrupted' || item.error !== 'USER_CANCELED') {
       await verificarDownload(id);
-      return { ok: false, erro: 'Não foi possível confirmar o cancelamento. Confira a situação no navegador.' };
+      return { ok: false, erro: t('erroCancelamentoIncerto') };
     }
     await chrome.storage.local.set({ [chaveDe(id)]: { id, inicio: pendencia.inicio, decisao: 'cancelado', estado: item && item.state } });
-    return { ok: true, mensagem: 'Download cancelado. Ele não será reiniciado.' };
+    return { ok: true, mensagem: t('msgCancelado') };
   }
-  return { ok: false, erro: 'Ação desconhecida.' };
+  return { ok: false, erro: t('erroAcao') };
 }
 
 async function reconciliarPendencias() {
@@ -339,8 +347,11 @@ async function reconciliarPendencias() {
 
 async function registrar(entrada) {
   const { historico, naoVistos } = await chrome.storage.local.get({ historico: [], naoVistos: 0 });
-  const repetido = entrada.origem === 'pagina' &&
-    historico.some((h) => h.origem === 'pagina' && h.nome === entrada.nome && h.site === entrada.site);
+  // O mesmo download passa por vários eventos (criação, nome, mudança de estado): um registro só.
+  const repetido = entrada.origem === 'pagina'
+    ? historico.some((h) => h.origem === 'pagina' && h.nome === entrada.nome && h.site === entrada.site)
+    : Number.isInteger(entrada.downloadId) &&
+      historico.some((h) => h.downloadId === entrada.downloadId && h.nome === entrada.nome);
   if (repetido) return;
   historico.unshift({ ...entrada, quando: Date.now() });
   historico.length = Math.min(historico.length, MAX_HISTORICO);
@@ -397,7 +408,7 @@ async function sincronizarScripts() {
   const registrados = await chrome.scripting.getRegisteredContentScripts({ ids: [ID_SCRIPT] });
   if (permitido && !registrados.length) {
     await chrome.scripting.registerContentScripts([{
-      id: ID_SCRIPT, matches: ['*://*/*'], js: ['regras.js', 'conteudo.js'], runAt: 'document_idle'
+      id: ID_SCRIPT, matches: ['*://*/*'], js: ['i18n.js', 'regras.js', 'conteudo.js'], runAt: 'document_idle'
     }]);
   } else if (!permitido && registrados.length) {
     await chrome.scripting.unregisterContentScripts({ ids: [ID_SCRIPT] });

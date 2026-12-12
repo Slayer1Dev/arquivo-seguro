@@ -3,6 +3,8 @@
   const parametros = new URLSearchParams(location.search);
   const id = Number(parametros.get('id'));
   const $ = (idElemento) => document.getElementById(idElemento);
+  const { t, traduzirPagina } = self.ArquivoSeguroI18n;
+  traduzirPagina(document);
   const chave = 'pendencia_' + id;
   let pendencia;
   let pausado = false;
@@ -11,7 +13,7 @@
   let versaoAtualizacao = 0;
 
   if (!parametros.has('id') || !Number.isInteger(id) || id < 0) {
-    $('titulo').textContent = 'Aviso inválido';
+    $('titulo').textContent = t('avisoInvalido');
     return;
   }
 
@@ -27,15 +29,15 @@
     if (!Number.isFinite(pendencia.inicio)) {
       $('baixar').disabled = true;
       $('contagem').hidden = false;
-      $('contagem').textContent = 'Não foi possível validar o tempo de espera deste aviso.';
+      $('contagem').textContent = t('avisoSemValidarTempo');
       return;
     }
     const restante = Math.max(0, Math.ceil((pendencia.inicio + 10_000 - Date.now()) / 1000));
     $('baixar').disabled = ocupado || restante > 0;
     $('contagem').hidden = false;
     $('contagem').textContent = restante > 0
-      ? 'Você poderá escolher “Baixar mesmo assim” em ' + restante + ' segundo' + (restante === 1 ? '.' : 's.')
-      : 'O tempo de espera terminou. Confirme só se reconhecer este arquivo.';
+      ? t(restante === 1 ? 'avisoContagemUm' : 'avisoContagemVarios', restante)
+      : t('avisoTempoTerminou');
   }
 
   async function atualizar() {
@@ -45,8 +47,8 @@
     if (finalizado || versao !== versaoAtualizacao) return;
     if (!pendencia || pendencia.decisao) {
       esconderBotoes();
-      $('titulo').textContent = 'Este aviso não está mais pendente';
-      $('estado').textContent = 'A decisão já foi registrada ou o aviso foi removido.';
+      $('titulo').textContent = t('avisoNaoPendenteTitulo');
+      $('estado').textContent = t('avisoNaoPendenteTexto');
       return;
     }
 
@@ -54,8 +56,8 @@
     if (finalizado || versao !== versaoAtualizacao) return;
     const alto = pendencia.nivel === 'alto';
     document.body.classList.toggle('alto', alto);
-    $('origem').textContent = 'Download' + (pendencia.site ? ' de ' + pendencia.site : '') + '.';
-    $('nome').textContent = pendencia.nome || 'Nome ainda não disponível';
+    $('origem').textContent = pendencia.site ? t('avisoOrigemDe', pendencia.site) : t('avisoOrigem');
+    $('nome').textContent = pendencia.nome || t('nomeIndisponivel');
     $('motivos').textContent = '';
     for (const motivo of pendencia.motivos || []) {
       const li = document.createElement('li');
@@ -63,40 +65,40 @@
       $('motivos').appendChild(li);
     }
     $('conselho').textContent = pendencia.suspeito
-      ? (alto ? 'Não abra este arquivo sem verificar sua origem.' : 'Só mantenha se estava esperando este arquivo e confia em quem enviou.')
-      : 'Confira o nome e a origem antes de decidir.';
+      ? t(alto ? 'avisoConselhoAlto' : 'avisoConselhoMedio')
+      : t('avisoConselhoGeral');
 
     esconderBotoes();
     const estaPausado = !!item && item.state === 'in_progress' && item.paused === true;
     pausado = estaPausado && item.canResume === true;
     if (!item) {
-      $('titulo').textContent = 'Download não disponível';
-      $('estado').textContent = 'O navegador não encontrou mais este download.';
+      $('titulo').textContent = t('avisoIndisponivelTitulo');
+      $('estado').textContent = t('avisoIndisponivelTexto');
       $('interrompido').hidden = false;
     } else if (item.state === 'complete') {
-      $('titulo').textContent = pendencia.foiPausado ? 'Download já concluído' : 'Download terminou antes da pausa';
-      $('estado').textContent = 'O arquivo foi baixado. Ele não foi bloqueado; você pode apagá-lo sem abrir.';
+      $('titulo').textContent = t(pendencia.foiPausado ? 'avisoConcluidoTitulo' : 'avisoTerminouAntesTitulo');
+      $('estado').textContent = t('avisoConcluidoTexto');
       $('apos').hidden = false;
       $('pasta').disabled = ocupado;
       $('apagar').disabled = ocupado;
       $('manter').disabled = ocupado;
     } else if (item.state === 'interrupted') {
-      $('titulo').textContent = 'Download interrompido';
-      $('estado').textContent = 'O navegador interrompeu este download. Esta janela não pode retomá-lo.';
+      $('titulo').textContent = t('avisoInterrompidoTitulo');
+      $('estado').textContent = t('avisoInterrompidoTexto');
       $('interrompido').hidden = false;
     } else {
       $('decisao').hidden = false;
       $('cancelar').disabled = ocupado;
       $('baixar').disabled = true;
       if (estaPausado) {
-        $('titulo').textContent = pendencia.suspeito ? 'Download suspeito pausado' : 'Download pausado para confirmar';
+        $('titulo').textContent = t(pendencia.suspeito ? 'avisoPausadoSuspeito' : 'avisoPausadoConfirmar');
         $('estado').textContent = pausado
-          ? 'O download está pausado. Fechar esta janela não o libera.'
-          : 'O download está pausado, mas o navegador não permite retomá-lo agora. Você ainda pode cancelá-lo.';
+          ? t('avisoPausadoTexto')
+          : t('avisoPausadoNaoRetoma');
         if (pausado) contagem();
       } else {
-        $('titulo').textContent = 'Não foi possível confirmar a pausa';
-        $('estado').textContent = 'O download ainda está em andamento. Você pode tentar cancelá-lo, mas ele pode terminar antes.';
+        $('titulo').textContent = t('avisoPausaNaoConfirmadaTitulo');
+        $('estado').textContent = t('avisoPausaNaoConfirmadaTexto');
       }
     }
   }
@@ -112,15 +114,15 @@
       if (resposta && resposta.ok) {
         finalizado = true;
         esconderBotoes();
-        $('titulo').textContent = acao === 'cancelar' ? 'Download cancelado' : 'Download liberado';
-        $('estado').textContent = resposta.mensagem + ' Pode fechar esta janela.';
+        $('titulo').textContent = t(acao === 'cancelar' ? 'avisoCanceladoTitulo' : 'avisoLiberadoTitulo');
+        $('estado').textContent = t('avisoPodeFechar', resposta.mensagem);
       } else {
         await atualizar();
-        $('estado').textContent = (resposta && resposta.erro) || 'Não foi possível registrar a decisão.';
+        $('estado').textContent = (resposta && resposta.erro) || t('avisoErroDecisao');
       }
     } catch (erro) {
       await atualizar();
-      $('estado').textContent = 'Não foi possível falar com a extensão. Tente de novo.';
+      $('estado').textContent = t('avisoErroExtensao');
     } finally {
       ocupado = false;
       contagem();
@@ -146,11 +148,11 @@
       await chrome.downloads.erase({ id });
       finalizado = true;
       esconderBotoes();
-      $('titulo').textContent = 'Arquivo apagado';
-      $('estado').textContent = 'O arquivo foi apagado. Pode fechar esta janela.';
+      $('titulo').textContent = t('avisoApagadoTitulo');
+      $('estado').textContent = t('avisoApagadoTexto');
       await chrome.storage.local.set({ [chave]: { id, inicio: pendencia.inicio, decisao: 'apagado', estado: 'complete' } });
     } catch (erro) {
-      $('estado').textContent = 'Não consegui apagar sozinho. Mostre a pasta e apague o arquivo sem abrir.';
+      $('estado').textContent = t('avisoErroApagar');
       $('pasta').disabled = false;
       $('apagar').disabled = false;
       $('manter').disabled = false;
