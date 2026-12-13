@@ -262,6 +262,21 @@
   "popupProtecaoDica": {
     "message": "Confere downloads e anexos de e-mail e WhatsApp Web."
   },
+  "popupProtecaoDesligada": {
+    "message": "Proteção desligada"
+  },
+  "popupProtecaoDesligadaDica": {
+    "message": "Downloads e anexos não estão sendo conferidos."
+  },
+  "popupOpcoes": {
+    "message": "Opções avançadas"
+  },
+  "popupNivelAlto": {
+    "message": "Risco alto"
+  },
+  "popupNivelMedio": {
+    "message": "Atenção"
+  },
   "popupTodos": {
     "message": "Verificar links de download em todos os sites"
   },

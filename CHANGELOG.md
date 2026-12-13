@@ -2,6 +2,12 @@
 
 Cada versão tem um resumo em inglês logo abaixo. Each version has an English summary below it.
 
+## [1.2.1] - 2026-12-13
+
+- Popup redesenhado: cartão de estado no topo (verde com a proteção ligada, vermelho com ela desligada) com chave de liga e desliga, tema escuro que segue o sistema, downloads pausados em cartão com o botão "Abrir aviso" em destaque, alertas com ícone de origem, selo de risco e hora relativa ("há 5 min"), e opções avançadas recolhidas (abrem sozinhas se alguma estiver ligada).
+
+*English:* redesigned popup: status card with an on/off switch, dark theme, highlighted paused downloads, alerts with source icon, risk badge and relative time, and collapsed advanced options.
+
 ## [1.2.0] - 2026-12-12
 
 - Script comum baixado de um site, sem disfarce e fora de e-mail (`jquery.min.js`, `instalar.bat`), não pausa mais nem pede os 10 segundos: entra nos alertas recentes do popup como "só aviso, sem pausa". Disfarce, nível alto e origem em e-mail continuam pausando.

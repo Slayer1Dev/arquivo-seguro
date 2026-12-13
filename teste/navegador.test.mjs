@@ -73,7 +73,7 @@ async function emPortugues() {
     // 5. Popup em português com a versão do manifesto.
     const popup = await n.contexto.newPage();
     await popup.goto(n.url('popup.html'));
-    assert.equal(await popup.locator('label').first().locator('span span').textContent(), 'Proteção ligada');
+    assert.equal(await popup.locator('#tituloProtecao').textContent(), 'Proteção ligada');
     assert.match(await popup.locator('#versao').textContent(), /^v\d+\.\d+\.\d+$/);
     assert.match(await popup.locator('#lista').textContent(), /biblioteca\.min\.js/);
   } finally {
@@ -95,7 +95,7 @@ async function emIngles() {
     await aguardar(async () => (await estado(n, isca.id)).state === 'interrupted', 'cancelamento em inglês');
     const popup = await n.contexto.newPage();
     await popup.goto(n.url('popup.html'));
-    assert.equal(await popup.locator('label').first().locator('span span').textContent(), 'Protection on');
+    assert.equal(await popup.locator('#tituloProtecao').textContent(), 'Protection on');
   } finally {
     await n.fechar();
   }

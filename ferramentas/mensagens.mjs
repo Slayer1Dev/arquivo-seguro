@@ -106,6 +106,11 @@ export const MENSAGENS = {
   // Popup
   popupProtecao: ['Proteção ligada', 'Protection on'],
   popupProtecaoDica: ['Confere downloads e anexos de e-mail e WhatsApp Web.', 'Checks downloads and attachments in webmail and WhatsApp Web.'],
+  popupProtecaoDesligada: ['Proteção desligada', 'Protection off'],
+  popupProtecaoDesligadaDica: ['Downloads e anexos não estão sendo conferidos.', 'Downloads and attachments are not being checked.'],
+  popupOpcoes: ['Opções avançadas', 'Advanced options'],
+  popupNivelAlto: ['Risco alto', 'High risk'],
+  popupNivelMedio: ['Atenção', 'Caution'],
   popupTodos: ['Verificar links de download em todos os sites', 'Check download links on every site'],
   popupTodosDica: ['Opcional. O navegador vai pedir sua permissão.', 'Optional. Your browser will ask for permission.'],
   popupConfirmar: ['Pedir confirmação em TODO download', 'Ask before EVERY download'],

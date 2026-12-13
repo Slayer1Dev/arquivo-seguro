@@ -262,6 +262,21 @@
   "popupProtecaoDica": {
     "message": "Checks downloads and attachments in webmail and WhatsApp Web."
   },
+  "popupProtecaoDesligada": {
+    "message": "Protection off"
+  },
+  "popupProtecaoDesligadaDica": {
+    "message": "Downloads and attachments are not being checked."
+  },
+  "popupOpcoes": {
+    "message": "Advanced options"
+  },
+  "popupNivelAlto": {
+    "message": "High risk"
+  },
+  "popupNivelMedio": {
+    "message": "Caution"
+  },
   "popupTodos": {
     "message": "Check download links on every site"
   },

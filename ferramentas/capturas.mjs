@@ -51,14 +51,14 @@ async function capturar(idioma, servidor) {
 
     // 3. Popup com a decisão pendente e os alertas recentes.
     const popup = await n.contexto.newPage();
-    await tamanho(popup, 340, 600);
+    await tamanho(popup, 360, 900);
     await popup.goto(n.url('popup.html'));
     await popup.locator('#pendencias li').first().waitFor();
     // O popup de verdade se ajusta ao conteúdo, sem barras de rolagem.
     await popup.addStyleTag({ content: 'html, body { overflow: hidden !important; }' });
     await popup.waitForTimeout(300);
-    const altura = await popup.evaluate(() => document.documentElement.scrollHeight);
-    await tamanho(popup, 340, altura);
+    const altura = await popup.evaluate(() => Math.ceil(document.body.getBoundingClientRect().height));
+    await tamanho(popup, 360, altura);
     await popup.screenshot({ path: destino(idioma, 'popup') });
   } finally {
     await n.fechar();
